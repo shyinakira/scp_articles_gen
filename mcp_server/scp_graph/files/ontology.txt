@@ -1,0 +1,46 @@
+ОНТОЛОГИЯ SCP (Префикс scp:)
+
+1. КЛАССЫ И АТРИБУТЫ (Наследование через '->', свойства в скобках)
+scp:SCPObject (Объект): itemNumber(str), scpName(str), objectClass(str: Safe/Euclid/Keter/Thaumiel/Neutralized/Explained)
+  -> scp:LivingEntity (Живое существо): intelligence(bool), canSpeak(bool), heightCm(float), weightKg(float)
+  -> scp:Artifact (Артефакт): activationMethod(str)
+  -> scp:Location (Место): locationAddress(str)
+  -> scp:MemeHazard (Меметическая угроза)
+  -> scp:Phenomenon (Феномен)
+  -> scp:Other (Прочее)
+
+scp:Article (Статья)
+scp:Section (Раздел статьи)
+  -> scp:ContainmentProcedure (Особые условия содержания): containmentText(str)
+  -> scp:Description (Описание): descriptionText(str)
+  -> scp:Addendum (Дополнение): addendumText(str)
+       -> scp:Interview (Интервью)
+       -> scp:Experiment (Эксперимент)
+       -> scp:Incident (Инцидент): incidentDate(dateTime)
+
+scp:Personnel (Сотрудник): personnelDescription(str)
+  -> scp:Researcher (Исследователь)
+  -> scp:Agent (Агент)
+  -> scp:DClass (Класс D)
+  -> scp:O5 (O5 Совет)
+
+scp:Event (Событие): eventName(str), eventDescription(str), absoluteDate(dateTime), relativeOrder(int)
+scp:Facility (Зона содержания)
+scp:Organization (Организация)
+
+2. СВЯЗИ МЕЖДУ КЛАССАМИ (Субъект -> Предикат -> Объект [Обратный предикат])
+scp:SCPObject -> hasArticle -> scp:Article [isArticleOf]
+scp:SCPObject -> participatesIn -> scp:Addendum
+scp:SCPObject -> locatedIn -> scp:Facility
+scp:SCPObject -> relatedTo -> scp:SCPObject
+scp:SCPObject -> affiliatedWith -> scp:Organization
+scp:SCPObject -> hasEvent -> scp:Event [isEventOf]
+
+scp:Article -> hasContainmentProcedure -> scp:ContainmentProcedure
+scp:Article -> hasDescription -> scp:Description
+scp:Article -> hasAddendum -> scp:Addendum
+
+scp:Interview -> interviewedBy -> scp:Researcher
+
+scp:Event -> eventMentionedIn -> scp:Section
+scp:Event -> eventMentions -> scp:Personnel | scp:Facility | scp:Organization [mentionedInEvent]

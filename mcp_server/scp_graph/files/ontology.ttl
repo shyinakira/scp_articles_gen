@@ -1,0 +1,282 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix scp: <http://example.org/scp-ontology#> .
+
+# ---------------------------
+# Онтология
+# ---------------------------
+<http://example.org/scp-ontology>
+    a owl:Ontology ;
+    rdfs:label "SCP Foundation Ontology"@ru ;
+    rdfs:comment "Структурная онтология для описания объектов SCP в основном каноне (с историей событий)."@ru .
+
+# ---------------------------
+# Классы
+# ---------------------------
+scp:SCPObject a owl:Class ;
+    rdfs:label "SCP Объект"@ru .
+
+scp:LivingEntity a owl:Class ;
+    rdfs:subClassOf scp:SCPObject ;
+    rdfs:label "Живое существо"@ru .
+
+scp:Artifact a owl:Class ;
+    rdfs:subClassOf scp:SCPObject ;
+    rdfs:label "Артефакт"@ru .
+
+scp:Location a owl:Class ;
+    rdfs:subClassOf scp:SCPObject ;
+    rdfs:label "Место"@ru .
+
+scp:MemeHazard a owl:Class ;
+    rdfs:subClassOf scp:SCPObject ;
+    rdfs:label "Меметическая угроза"@ru .
+
+scp:Phenomenon a owl:Class ;
+    rdfs:subClassOf scp:SCPObject ;
+    rdfs:label "Феномен"@ru .
+
+scp:Other a owl:Class ;
+    rdfs:subClassOf scp:SCPObject ;
+    rdfs:label "Прочее"@ru .
+
+scp:Article a owl:Class ;
+    rdfs:label "Статья"@ru .
+
+scp:Section a owl:Class ;
+    rdfs:label "Раздел статьи"@ru ;
+    rdfs:comment "Абстрактный суперкласс для всех разделов."@ru .
+
+scp:ContainmentProcedure a owl:Class ;
+    rdfs:subClassOf scp:Section ;
+    rdfs:label "Особые условия содержания"@ru .
+
+scp:Description a owl:Class ;
+    rdfs:subClassOf scp:Section ;
+    rdfs:label "Описание"@ru .
+
+scp:Addendum a owl:Class ;
+    rdfs:subClassOf scp:Section ;
+    rdfs:label "Дополнение"@ru .
+
+scp:Interview a owl:Class ;
+    rdfs:subClassOf scp:Addendum ;
+    rdfs:label "Интервью"@ru .
+
+scp:Experiment a owl:Class ;
+    rdfs:subClassOf scp:Addendum ;
+    rdfs:label "Эксперимент"@ru .
+
+scp:Incident a owl:Class ;
+    rdfs:subClassOf scp:Addendum ;
+    rdfs:label "Инцидент"@ru .
+
+scp:Personnel a owl:Class ;
+    rdfs:label "Сотрудник"@ru .
+
+scp:Researcher a owl:Class ;
+    rdfs:subClassOf scp:Personnel ;
+    rdfs:label "Исследователь"@ru .
+
+scp:Agent a owl:Class ;
+    rdfs:subClassOf scp:Personnel ;
+    rdfs:label "Агент"@ru .
+
+scp:DClass a owl:Class ;
+    rdfs:subClassOf scp:Personnel ;
+    rdfs:label "Класс D"@ru .
+
+scp:O5 a owl:Class ;
+    rdfs:subClassOf scp:Personnel ;
+    rdfs:label "O5 Совет"@ru .
+
+scp:Facility a owl:Class ;
+    rdfs:label "Зона содержания"@ru .
+
+scp:Organization a owl:Class ;
+    rdfs:label "Организация"@ru .
+
+scp:Event a owl:Class ;
+    rdfs:label "Событие"@ru .
+
+# ---------------------------
+# Свойства объектов
+# ---------------------------
+scp:hasArticle a owl:ObjectProperty ;
+    rdfs:domain scp:SCPObject ;
+    rdfs:range scp:Article ;
+    owl:inverseOf scp:isArticleOf ;
+    rdfs:label "имеет статью"@ru .
+
+scp:isArticleOf a owl:ObjectProperty ;
+    rdfs:domain scp:Article ;
+    rdfs:range scp:SCPObject ;
+    owl:inverseOf scp:hasArticle ;
+    rdfs:label "является статьёй объекта"@ru .
+
+scp:hasContainmentProcedure a owl:ObjectProperty ;
+    rdfs:domain scp:Article ;
+    rdfs:range scp:ContainmentProcedure ;
+    rdfs:label "имеет условия содержания"@ru .
+
+scp:hasDescription a owl:ObjectProperty ;
+    rdfs:domain scp:Article ;
+    rdfs:range scp:Description ;
+    rdfs:label "имеет описание"@ru .
+
+scp:hasAddendum a owl:ObjectProperty ;
+    rdfs:domain scp:Article ;
+    rdfs:range scp:Addendum ;
+    rdfs:label "имеет дополнение"@ru .
+
+scp:participatesIn a owl:ObjectProperty ;
+    rdfs:domain scp:SCPObject ;
+    rdfs:range scp:Addendum ;
+    rdfs:label "участвует в (эксперименте/инциденте)"@ru .
+
+scp:interviewedBy a owl:ObjectProperty ;
+    rdfs:domain scp:Interview ;
+    rdfs:range scp:Researcher ;
+    rdfs:label "проведено интервью кем"@ru .
+
+scp:locatedIn a owl:ObjectProperty ;
+    rdfs:domain scp:SCPObject ;
+    rdfs:range scp:Facility ;
+    rdfs:label "размещён в"@ru .
+
+scp:relatedTo a owl:ObjectProperty ;
+    rdfs:domain scp:SCPObject ;
+    rdfs:range scp:SCPObject ;
+    rdfs:label "связан с"@ru .
+
+scp:affiliatedWith a owl:ObjectProperty ;
+    rdfs:domain scp:SCPObject ;
+    rdfs:range scp:Organization ;
+    rdfs:label "аффилирован с организацией"@ru .
+
+# Новые свойства для событий
+scp:hasEvent a owl:ObjectProperty ;
+    rdfs:domain scp:SCPObject ;
+    rdfs:range scp:Event ;
+    owl:inverseOf scp:isEventOf ;
+    rdfs:label "имеет событие"@ru .
+
+scp:isEventOf a owl:ObjectProperty ;
+    rdfs:domain scp:Event ;
+    rdfs:range scp:SCPObject ;
+    owl:inverseOf scp:hasEvent ;
+    rdfs:label "событие объекта"@ru .
+
+scp:eventMentionedIn a owl:ObjectProperty ;
+    rdfs:domain scp:Event ;
+    rdfs:range scp:Section ;
+    rdfs:label "событие упоминается в разделе"@ru .
+
+scp:mentionedInEvent a owl:ObjectProperty ;
+    rdfs:domain [ owl:unionOf (scp:Personnel scp:Facility scp:Organization) ] ;
+    rdfs:range scp:Event ;
+    owl:inverseOf scp:eventMentions ;
+    rdfs:label "упоминается в событии"@ru .
+
+scp:eventMentions a owl:ObjectProperty ;
+    rdfs:domain scp:Event ;
+    rdfs:range [ owl:unionOf (scp:Personnel scp:Facility scp:Organization) ] ;
+    owl:inverseOf scp:mentionedInEvent ;
+    rdfs:label "событие упоминает"@ru .
+
+# ---------------------------
+# Свойства данных
+# ---------------------------
+scp:itemNumber a owl:DatatypeProperty ;
+    rdfs:domain scp:SCPObject ;
+    rdfs:range xsd:string ;
+    rdfs:label "номер объекта"@ru .
+
+scp:scpName a owl:DatatypeProperty ;
+    rdfs:domain scp:SCPObject ;
+    rdfs:range xsd:string ;
+    rdfs:label "название (прозвище)"@ru .
+
+scp:objectClass a owl:DatatypeProperty ;
+    rdfs:domain scp:SCPObject ;
+    rdfs:range xsd:string ;
+    rdfs:label "класс содержания"@ru ;
+    rdfs:comment "Допустимые значения: Safe, Euclid, Keter, Thaumiel, Neutralized, Explained"@ru .
+
+scp:intelligence a owl:DatatypeProperty ;
+    rdfs:domain scp:LivingEntity ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "обладает разумом"@ru .
+
+scp:canSpeak a owl:DatatypeProperty ;
+    rdfs:domain scp:LivingEntity ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "способность к речи"@ru .
+
+scp:heightCm a owl:DatatypeProperty ;
+    rdfs:domain scp:LivingEntity ;
+    rdfs:range xsd:float ;
+    rdfs:label "рост (см)"@ru .
+
+scp:weightKg a owl:DatatypeProperty ;
+    rdfs:domain scp:LivingEntity ;
+    rdfs:range xsd:float ;
+    rdfs:label "вес (кг)"@ru .
+
+scp:activationMethod a owl:DatatypeProperty ;
+    rdfs:domain scp:Artifact ;
+    rdfs:range xsd:string ;
+    rdfs:label "способ активации"@ru .
+
+scp:locationAddress a owl:DatatypeProperty ;
+    rdfs:domain scp:Location ;
+    rdfs:range xsd:string ;
+    rdfs:label "адрес/координаты"@ru .
+
+scp:containmentText a owl:DatatypeProperty ;
+    rdfs:domain scp:ContainmentProcedure ;
+    rdfs:range xsd:string ;
+    rdfs:label "текст условий содержания"@ru .
+
+scp:descriptionText a owl:DatatypeProperty ;
+    rdfs:domain scp:Description ;
+    rdfs:range xsd:string ;
+    rdfs:label "текст описания"@ru .
+
+scp:addendumText a owl:DatatypeProperty ;
+    rdfs:domain scp:Addendum ;
+    rdfs:range xsd:string ;
+    rdfs:label "текст дополнения"@ru .
+
+scp:incidentDate a owl:DatatypeProperty ;
+    rdfs:domain scp:Incident ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "дата инцидента"@ru .
+
+# Новые свойства данных для событий и персонала
+scp:eventName a owl:DatatypeProperty ;
+    rdfs:domain scp:Event ;
+    rdfs:range xsd:string ;
+    rdfs:label "название события"@ru .
+
+scp:eventDescription a owl:DatatypeProperty ;
+    rdfs:domain scp:Event ;
+    rdfs:range xsd:string ;
+    rdfs:label "краткое описание события"@ru .
+
+scp:absoluteDate a owl:DatatypeProperty ;
+    rdfs:domain scp:Event ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "абсолютная дата события"@ru .
+
+scp:relativeOrder a owl:DatatypeProperty ;
+    rdfs:domain scp:Event ;
+    rdfs:range xsd:integer ;
+    rdfs:label "относительный порядок события"@ru .
+
+scp:personnelDescription a owl:DatatypeProperty ;
+    rdfs:domain scp:Personnel ;
+    rdfs:range xsd:string ;
+    rdfs:label "описание сотрудника"@ru .
